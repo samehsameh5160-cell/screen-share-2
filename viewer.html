@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>مشاهدة الشاشة</title>
+</head>
+<body>
+  <h2>شاشة الطفل:</h2>
+
+  <video id="video" autoplay playsinline style="width:100%; border:1px solid #444;"></video>
+
+  <script>
+    const video = document.getElementById("video");
+
+    const peer = new Peer("viewer");
+
+    peer.on("call", (call) => {
+      call.answer();
+      call.on("stream", (stream) => {
+        video.srcObject = stream;
+      });
+    });
+  </script>
+
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</body>
+</html>
